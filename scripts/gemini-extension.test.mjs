@@ -17,8 +17,10 @@ test("extension has a bounded declarative surface with no injected instructions 
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
   assert.ok(manifest.description.startsWith("Agent Central connects the AI you already use"))
   assert.deepEqual(Object.keys(manifest.mcpServers), ["agentcentral"])
-  assert.deepEqual(Object.keys(config).sort(), ["headers", "httpUrl", "oauth"])
-  assert.equal(config.httpUrl, "https://mcp.agentcentral.to/mcp")
+  assert.deepEqual(Object.keys(config).sort(), ["headers", "oauth", "type", "url"])
+  assert.equal(config.url, "https://mcp.agentcentral.to/mcp")
+  // Streamable HTTP, using Gemini CLI's current field rather than the deprecated httpUrl.
+  assert.equal(config.type, "http")
   assert.deepEqual(config.oauth, { enabled: false })
   assert.deepEqual(config.headers, { Authorization: headerPlaceholder })
   // No trust flag, local command, hook, policy override, or tool auto-approval.

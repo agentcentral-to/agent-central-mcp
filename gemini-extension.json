@@ -4,7 +4,8 @@
   "description": "Agent Central connects the AI you already use to your Amazon Seller Central account: advertising, inventory, orders, catalog, finance, and fulfillment through a hosted MCP server.",
   "mcpServers": {
     "agentcentral": {
-      "httpUrl": "https://mcp.agentcentral.to/mcp",
+      "url": "https://mcp.agentcentral.to/mcp",
+      "type": "http",
       "headers": {
         "Authorization": "Bearer ${AGENT_CENTRAL_API_KEY}"
       },

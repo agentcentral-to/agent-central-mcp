@@ -137,7 +137,7 @@ The [Gemini CLI gallery](https://geminicli.com/extensions/browse/) discovers pub
 
 Before adding the gallery topic, publish an approved current GitHub release that includes the manifest. Gemini CLI's default GitHub installer can prefer the old release archive, which does not contain this extension. The explicit `--ref main` command above avoids that archive and tracks the latest source instead of freezing an old commit.
 
-`npm run test:gemini` checks the manifest's endpoint, sensitive setting, lack of automatic tool approval, and installation notes. It also exercises the header shape against a loopback-only synthetic HTTP MCP fixture. Gemini CLI 0.66.0 separately validated the manifest and installed a local fixture copy in an isolated home directory; `gemini mcp list` connected with a fake environment key. Secure-setting persistence was skipped in that fixture test. These checks do not sign into Gemini, store a real key, or certify a live Amazon connection.
+`npm run test:gemini` checks the manifest's endpoint, sensitive setting, lack of automatic tool approval, and installation notes. It also exercises the header shape against a loopback-only synthetic HTTP MCP fixture. Gemini CLI 0.72.0 separately validated the manifest without warnings and installed a local fixture copy, pointed at a loopback server, in an isolated home directory; `gemini mcp list` connected with a fake environment key sent as the bearer header. Secure-setting persistence was skipped in that fixture test. These checks do not sign into Gemini, store a real key, or certify a live Amazon connection.
 
 ## Fixture-only Claude Code example
 
