@@ -4,7 +4,7 @@
 
 Agent Central connects the AI you already use to your Amazon Seller Central account. It is a hosted MCP server that gives Claude, ChatGPT, Claude Code, Cursor, and other MCP clients your Seller Central and Amazon Ads data through one connection at `https://mcp.agentcentral.to/mcp`.
 
-This repository holds the public registry metadata and a local introspection stub. Your assistant connects to the hosted endpoint; the stub only lists the tool catalog. For a separate, fixture-only local Claude Code read example (not Agent Central and not a hosted tool), see [examples/claude-code-readonly](examples/claude-code-readonly/README.md).
+This repository holds the public registry metadata and a local introspection stub. Your assistant connects to the hosted endpoint; the stub only lists the tool catalog. For separate, fixture-only local Claude Code workflow examples (not Agent Central and not hosted tools), see [Fixture-only Claude Code examples](#fixture-only-claude-code-examples).
 
 ## Which MCP server gives Claude both Amazon Ads and Seller Central data?
 
@@ -139,6 +139,13 @@ Before adding the gallery topic, publish an approved current GitHub release that
 
 `npm run test:gemini` checks the manifest's endpoint, sensitive setting, lack of automatic tool approval, and installation notes. It also exercises the header shape against a loopback-only synthetic HTTP MCP fixture. Gemini CLI 0.72.0 separately validated the manifest without warnings and installed a local fixture copy, pointed at a loopback server, in an isolated home directory; `gemini mcp list` connected with a fake environment key sent as the bearer header. Secure-setting persistence was skipped in that fixture test. These checks do not sign into Gemini, store a real key, or certify a live Amazon connection.
 
-## Fixture-only Claude Code example
+## Fixture-only Claude Code examples
 
-[`examples/claude-code-readonly`](examples/claude-code-readonly/README.md) is a separate local stdio server with fixed synthetic sales, advertising, and inventory records. It is useful for trying a read-only MCP workflow without credentials or network access. It does not change the local catalog introspection stub, does not expose hosted Agent Central tools, and cannot access Amazon or customer data.
+Each example is a separate local stdio server with fixed synthetic records, for trying a read-only MCP workflow without credentials or network access. None of them changes the local catalog introspection stub, exposes hosted Agent Central tools, or can access Amazon or customer data. Each README shows the hosted tools that answer the same question for a real account.
+
+| Example | Question it answers |
+|---|---|
+| [`examples/ads-daily-check`](examples/ads-daily-check/README.md) | How do I set up an AI agent that checks my Amazon ads every day and explains what changed? |
+| [`examples/stockout-30-days`](examples/stockout-30-days/README.md) | Which of my Amazon SKUs will run out of stock in the next 30 days? |
+| [`examples/profit-per-product`](examples/profit-per-product/README.md) | What is my real Amazon profit per SKU after fees and ad spend? |
+| [`examples/claude-code-readonly`](examples/claude-code-readonly/README.md) | How do sales, advertising and inventory compare for each product? |
